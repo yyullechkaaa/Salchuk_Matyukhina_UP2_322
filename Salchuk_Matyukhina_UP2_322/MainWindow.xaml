@@ -11,81 +11,8 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
+        <Button x:Name="backbutton" Content="Назад" Style="{StaticResource ResourceKey=button}" Click="backbutton_Click" Width="50" Height="30" HorizontalAlignment="Right" VerticalAlignment="Center"/>
 
-        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
-
-            <StackPanel Orientation="Horizontal">
-                <Image Source="/images/Лого.png" Width="100" Height="100"/>
-            </StackPanel>
-            <StackPanel  Orientation="Vertical">
-                <TextBlock Text="Поиск по названию" Style="{StaticResource ResourceKey=text}"/>
-                <TextBox x:Name="titlefilter" Width="150" Height="25" TextChanged="titlefilter_textchanged"/>
-            </StackPanel>
-
-            <StackPanel Orientation="Vertical">
-                <TextBlock Text="Сортировка" Style="{StaticResource ResourceKey=text}"/>
-                <ComboBox x:Name="sortcombobox" Width="150" Height="25" SelectedIndex="0" SelectionChanged="sortcombobox_selectionchanged">
-                    <ComboBoxItem Content="По городу"/>
-                    <ComboBoxItem Content="По категории"/>
-                    <ComboBoxItem Content="По типу"/>
-                    <ComboBoxItem Content="По статусу"/>
-                </ComboBox>
-            </StackPanel>
-
-            <StackPanel Orientation="Vertical">
-                <TextBlock Text="Действия" Style="{StaticResource ResourceKey=text}"/>
-                <Button x:Name="clearFilter" Style="{StaticResource ResourceKey=button}" Content="Очистить фильтр" Width="120" Height="25" Click="clearFilterButton_Click"/>
-            </StackPanel>
-
-            <StackPanel Orientation="Vertical">
-                <TextBlock Text="Войти в аккаунт" Style="{StaticResource ResourceKey=text}"/>
-                <Button x:Name="authButton" Style="{StaticResource ResourceKey=button}" Content="Войти" Width="120" Height="25" Click="authButton_Click"/>
-            </StackPanel>
-        </StackPanel>
-
-
-        <ListView x:Name="listview_ads" Grid.Row="1" HorizontalContentAlignment="Center" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-            <ListView.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
-                </ItemsPanelTemplate>
-            </ListView.ItemsPanel>
-
-            <ListView.ItemTemplate>
-                <DataTemplate>
-                    <Grid Margin="10" Width="220">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-                        <TextBlock Grid.Row="0" Text="{Binding ad_title}" TextWrapping="Wrap" HorizontalAlignment="Center" Style="{StaticResource ResourceKey=header}"/>
-                        <TextBlock Grid.Row="1" Text="{Binding ad_description}" TextWrapping="Wrap" HorizontalAlignment="Center" Style="{StaticResource ResourceKey=ad_text}"/>
-                        <TextBlock Grid.Row="2" Text="{Binding price}" TextWrapping="Wrap" HorizontalAlignment="Center" Style="{StaticResource ResourceKey=ad_text}"/>
-                        <TextBlock Grid.Row="3" Text="{Binding ad_post_date, StringFormat=yyyy-MM-dd}" TextWrapping="Wrap" HorizontalAlignment="Center" Style="{StaticResource ResourceKey=ad_text}"/>
-                        <TextBlock Grid.Row="4" Text="{Binding City1.city1}" TextWrapping="Wrap" HorizontalAlignment="Center" Style="{StaticResource ResourceKey=ad_text}"/>
-                        <TextBlock Grid.Row="5" Text="{Binding Category1.category1}" TextWrapping="Wrap" HorizontalAlignment="Center" Style="{StaticResource ResourceKey=ad_text}"/>
-                        <TextBlock Grid.Row="6" Text="{Binding Type.ad_type}" TextWrapping="Wrap" HorizontalAlignment="Center" Style="{StaticResource ResourceKey=ad_text}"/>
-                        <TextBlock Grid.Row="7" Text="{Binding Status.ad_status}" TextWrapping="Wrap" HorizontalAlignment="Center" Style="{StaticResource ResourceKey=ad_text}"/>
-                        <Image Grid.Row="8" Stretch="UniformToFill" Width="200" HorizontalAlignment="Center">
-                            <Image.Source>
-                                <Binding Path="photo">
-                                    <Binding.TargetNullValue>
-                                        <BitmapImage UriSource="/images/image.png"/>
-                                    </Binding.TargetNullValue>
-                                </Binding>
-                            </Image.Source>
-                        </Image>
-                    </Grid>
-                </DataTemplate>
-            </ListView.ItemTemplate>
-
-        </ListView>
+            <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
     </Grid>
 </Window>
